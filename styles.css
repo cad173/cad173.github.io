@@ -9,8 +9,9 @@
   --forest: #13342b;
   --mint: #d8efad;
   --container: 76rem;
-  --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  font-family: "Avenir Next", Avenir, system-ui, sans-serif;
+  --serif: Fraunces, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Avenir Next", Avenir, system-ui, sans-serif;
+  font-family: var(--sans);
   color: var(--ink);
   background: var(--page);
 }
@@ -28,18 +29,18 @@ h1, h2, h3, p, ul {
   margin: 0;
 }
 
+p {
+  font-family: "Source Sans 3", var(--sans);
+  font-size: 1.0625rem;
+}
+
 h1, h2, h3 {
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.025em;
   text-wrap: balance;
   overflow-wrap: anywhere;
-}
-
-h1 {
-  font-size: clamp(2.4rem, 4.8vw, 4.6rem);
-  text-wrap: wrap;
 }
 
 h2 {
@@ -136,9 +137,21 @@ a {
   padding-block: clamp(3rem, 6vw, 5rem);
 }
 
+.welcome-heading {
+  container-type: inline-size;
+}
+
+.welcome h1 {
+  font-size: clamp(2.4rem, 4.8vw, 4.6rem);
+  font-size: min(clamp(2.4rem, 4.8vw, 4.6rem), 12cqi);
+  text-wrap: wrap;
+  overflow-wrap: normal;
+}
+
 .welcome h1 span {
   display: block;
   color: var(--mint);
+  font-style: italic;
 }
 
 .work-link, .assignment-preview a {
@@ -330,6 +343,14 @@ a {
 
 .bio p {
   max-width: 66ch;
+}
+
+.bio-interests {
+  margin-top: 1rem;
+}
+
+.bio-interests strong {
+  color: var(--accent);
 }
 
 @media (max-width: 52rem) {
